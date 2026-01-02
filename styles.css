@@ -1,0 +1,295 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0a0a;
+    color: #ffffff;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* 背景效果 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(0, 100, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(100, 0, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(0, 200, 255, 0.05) 0%, transparent 50%);
+    z-index: -1;
+}
+
+/* 容器 */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 头部 */
+header {
+    text-align: center;
+    padding: 30px 0;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(0, 150, 255, 0.2);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(45deg, #00bfff, #8a2be2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(0, 191, 255, 0.3);
+    letter-spacing: 2px;
+}
+
+/* 主要内容 */
+main {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: auto 1fr;
+    gap: 30px;
+    grid-template-areas:
+        "input chart"
+        "calendar chart";
+}
+
+/* 输入区域 */
+.input-section {
+    grid-area: input;
+    background: rgba(20, 20, 30, 0.8);
+    border-radius: 15px;
+    padding: 25px;
+    border: 1px solid rgba(0, 150, 255, 0.3);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.input-section h2 {
+    color: #00bfff;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    border-bottom: 2px solid rgba(0, 191, 255, 0.3);
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #b0c4de;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(30, 30, 40, 0.9);
+    border: 1px solid rgba(0, 150, 255, 0.4);
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #00bfff;
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.3);
+    background: rgba(35, 35, 45, 1);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(45deg, #00bfff, #8a2be2);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 191, 255, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* 图表区域 */
+.chart-section {
+    grid-area: chart;
+    background: rgba(20, 20, 30, 0.8);
+    border-radius: 15px;
+    padding: 25px;
+    border: 1px solid rgba(0, 150, 255, 0.3);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.chart-section h2 {
+    color: #00bfff;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    border-bottom: 2px solid rgba(0, 191, 255, 0.3);
+    padding-bottom: 10px;
+}
+
+.chart-container {
+    height: 500px;
+    position: relative;
+}
+
+/* 日历区域 */
+.calendar-section {
+    grid-area: calendar;
+    background: rgba(20, 20, 30, 0.8);
+    border-radius: 15px;
+    padding: 25px;
+    border: 1px solid rgba(0, 150, 255, 0.3);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.calendar-section h2 {
+    color: #00bfff;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    border-bottom: 2px solid rgba(0, 191, 255, 0.3);
+    padding-bottom: 10px;
+}
+
+#calendar {
+    font-size: 0.9rem;
+}
+
+/* FullCalendar 样式覆盖 */
+.fc {
+    color: #ffffff;
+}
+
+.fc-theme-standard .fc-scrollgrid {
+    border-color: rgba(0, 150, 255, 0.3);
+}
+
+.fc-theme-standard td,
+.fc-theme-standard th {
+    border-color: rgba(0, 150, 255, 0.2);
+}
+
+.fc-col-header-cell {
+    background: rgba(0, 191, 255, 0.1);
+    color: #00bfff;
+}
+
+.fc-daygrid-day {
+    background: rgba(30, 30, 40, 0.5);
+    transition: background-color 0.3s ease;
+}
+
+.fc-daygrid-day:hover {
+    background: rgba(0, 191, 255, 0.1);
+}
+
+.fc-day-today {
+    background: rgba(0, 191, 255, 0.2) !important;
+}
+
+.fc-event {
+    background: linear-gradient(45deg, #00bfff, #8a2be2);
+    border: none;
+    border-radius: 4px;
+    padding: 2px 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.fc-event:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
+}
+
+/* 页脚 */
+footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px 0;
+    color: #666;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(0, 150, 255, 0.2);
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    main {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "input"
+            "chart"
+            "calendar";
+    }
+    
+    .chart-container {
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .input-section,
+    .chart-section,
+    .calendar-section {
+        padding: 20px;
+    }
+    
+    .chart-container {
+        height: 300px;
+    }
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(30, 30, 40, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 191, 255, 0.5);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 191, 255, 0.7);
+}
